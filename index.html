@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>諦雲設計｜VerityCloud Design</title>
+
+  <!-- 載入 Google Fonts：思源黑體、思源宋體與 Roboto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;700&family=Roboto:wght@300;400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =========================================
+       1. 品牌色票與字體變數（嚴格依照指定比例配置）
+       - #131312：約 50%（主背景底色）
+       - #000000：約 20%（頁首、頁尾、燈箱與深色區塊）
+       - #eaedee：約 10%（主標題、內文、關鍵視覺焦點）
+       - #727171：約 10%（分類標籤、次要說明、細邊框）
+       ========================================= */
+    :root {
+      --bg-main: #131312;
+      --bg-deep: #000000;
+      --text-primary: #eaedee;
+      --text-muted: #727171;
+      --border-subtle: rgba(114, 113, 113, 0.35);
+
+      --font-zh-serif: "Noto Serif TC", "Source Han Serif TC", serif;
+      --font-zh-sans: "Noto Sans TC", "Source Han Sans TC", sans-serif;
+      --font-en-sans: "Roboto", "Noto Sans TC", sans-serif;
+
+      --max-width: 1200px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: var(--font-zh-sans);
+      font-weight: 400;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* =========================================
+       2. 頁首導覽列（#000000 區塊）
+       ========================================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-deep);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 18px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .brand-logo img {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 14px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      transition: color 0.25s ease;
+      font-family: var(--font-zh-sans);
+    }
+
+    nav a:hover {
+      color: var(--text-primary);
+    }
+
+    /* =========================================
+       3. 官網 Banner（嚴格 16:9 比例）
+       ========================================= */
+    .hero-banner {
+      background-color: var(--bg-deep);
+      width: 100%;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .banner-frame {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background-color: var(--bg-deep);
+    }
+
+    .banner-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* =========================================
+       4. 作品展示區（首頁直接分類呈現）
+       ========================================= */
+    .works-wrapper {
+      padding: 80px 0 100px;
+    }
+
+    .section-category {
+  margin-bottom: 88px;
+  scroll-margin-top: 84px;
+    }
+
+    .section-category:last-child {
+      margin-bottom: 0;
+    }
+
+    .category-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .category-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* 編號：Roboto 較粗、略放大，建立清晰錨點 */
+    .category-index {
+      font-family: var(--font-en-sans);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+    }
+
+    .category-title {
+      font-family: var(--font-zh-serif);
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+    }
+
+    /* 分類英文副標：Roboto 較細、小字級 */
+    .category-en {
+      font-family: var(--font-en-sans);
+      font-size: 12px;
+      font-weight: 300;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .work-card {
+      cursor: pointer;
+    }
+
+    .work-thumb {
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--bg-deep);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .ratio-square .work-thumb,
+    .ratio-auto .work-thumb {
+      aspect-ratio: 1 / 1;
+    }
+
+    .ratio-portrait .work-thumb {
+  aspect-ratio: 4 / 5;
+    }
+
+    .work-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s ease, opacity 0.35s ease;
+    }
+
+    .work-card:hover .work-thumb img {
+      transform: scale(1.03);
+      opacity: 0.92;
+    }
+
+    .work-caption {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .work-title {
+      font-family: var(--font-zh-sans);
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text-primary);
+      letter-spacing: 0.04em;
+    }
+
+    /* 年份：Roboto 輕量小字 */
+    .work-year {
+      font-family: var(--font-en-sans);
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    /* =========================================
+       5. 設計合作聯絡方式（#000000 區塊）
+       ========================================= */
+    .contact-section {
+      background-color: var(--bg-deep);
+      border-top: 1px solid var(--border-subtle);
+      padding: 88px 0 72px;
+    }
+
+    .contact-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .contact-heading h2 {
+      font-family: var(--font-zh-serif);
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--text-primary);
+    }
+
+    /* 聯絡副標：Roboto 中等字重、寬字距 */
+    .contact-heading p {
+      margin-top: 8px;
+      font-family: var(--font-en-sans);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .contact-links {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .contact-item {
+      border: 1px solid var(--border-subtle);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .contact-item:hover {
+      border-color: var(--text-primary);
+      background-color: #0b0b0a;
+    }
+
+    /* 平台標籤：Roboto 細字小標 */
+    .contact-label {
+      font-family: var(--font-en-sans);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    /* 帳號顯示：Roboto 較粗、較大，突出可辨識度 */
+    .contact-value {
+      font-family: var(--font-en-sans);
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--text-primary);
+      letter-spacing: 0.03em;
+    }
+
+    footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--font-en-sans);
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* =========================================
+       6. 燈箱檢視（點擊單張作品放大）
+       ========================================= */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.94);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      z-index: 999;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-box {
+      max-width: 860px;
+      width: 100%;
+    }
+
+    .lightbox-box img {
+      width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+      margin: 0 auto;
+    }
+
+    .lightbox-info {
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 12px;
+    }
+
+    .lightbox-title {
+      font-family: var(--font-zh-serif);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .lightbox-meta {
+      font-family: var(--font-en-sans);
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 20px;
+      right: 28px;
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      font-family: var(--font-en-sans);
+      font-size: 32px;
+      font-weight: 300;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    @media (max-width: 900px) {
+      .work-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+      .contact-links {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container,
+      .header-inner {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+      .work-grid {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        gap: 18px;
+        font-size: 13px;
+      }
+      .category-title {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a href="#" class="brand-logo" aria-label="回到首頁">
+        <img src="images/logo.png" alt="品牌 Logo" />
+      </a>
+      <nav aria-label="作品分類導覽">
+  <a href="#cat-01">LOGO設計</a>
+  <a href="#cat-02">名片設計</a>
+  <a href="#cat-03">菜單/價目表設計</a>
+  <a href="#cat-04">VIS視覺識別設計</a>
+  <a href="#cat-05">其他平面設計</a>
+  <a href="#contact">聯絡方式</a>
+</nav>
+    </div>
+  </header>
+
+  <section class="hero-banner">
+    <div class="banner-frame">
+      <img src="images/banner-16x9.jpg" alt="官網主視覺 Banner" />
+    </div>
+  </section>
+
+  <main id="works" class="works-wrapper">
+    <div class="container" id="portfolioContainer"></div>
+  </main>
+
+  <section id="contact" class="contact-section">
+    <div class="container contact-inner">
+      <div class="contact-heading">
+        <h2>設計合作聯絡方式</h2>
+        <p>Contact &amp; Collaboration</p>
+      </div>
+
+      <div class="contact-links">
+        <a class="contact-item" href="https://www.instagram.com/veritycloud112/" target="_blank" rel="noopener noreferrer">
+          <span class="contact-label">Instagram</span>
+          <span class="contact-value">veritycloud112</span>
+        </a>
+
+        <a class="contact-item" href="https://www.threads.com/@veritycloud112" target="_blank" rel="noopener noreferrer">
+          <span class="contact-label">Threads</span>
+          <span class="contact-value">諦雲設計</span>
+        </a>
+
+        <a class="contact-item" href="https://lin.ee/PqF8Ngc" target="_blank" rel="noopener noreferrer">
+          <span class="contact-label">Official LINE</span>
+          <span class="contact-value">@214xiwjq</span>
+        </a>
+      </div>
+
+      <footer>
+        <span>© 2026 VerityCloud Design. All rights reserved.</span>
+        <span>Visual Identity / Print / Graphic Design</span>
+      </footer>
+    </div>
+  </section>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="關閉">&times;</button>
+    <div class="lightbox-box">
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-info">
+        <span class="lightbox-title" id="lightboxTitle"></span>
+        <span class="lightbox-meta" id="lightboxMeta"></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PORTFOLIO_CATEGORIES = [
+      {
+        index: "◆",
+        title: "LOGO 設計",
+        en: "Logo Design",
+        ratioClass: "ratio-square",
+        works: [
+          { title: "源白和菓", year: "2026", image: "images/logo-01.jpg" },
+          { title: "暮光浮島咖啡", year: "2026", image: "images/logo-02.jpg" },
+          { title: "隱質空間設計", year: "2026", image: "images/logo-03.jpg" },
+          { title: "奧緹美學", year: "2026", image: "images/logo-04.jpg" },
+          { title: "廓墨建築設計事務所", year: "2026", image: "images/logo-05.jpg" },
+          { title: "冽萃茶飲", year: "2026", image: "images/logo-06.jpg" },
+          { title: "鎧研材料", year: "2026", image: "images/logo-07.jpg" },
+          { title: "GEOVE薰香品牌", year: "2026", image: "images/logo-08.jpg" },
+          { title: "MEMORA記憶氛圍", year: "2026", image: "images/logo-09.jpg" },
+          { title: "馭恆汽車", year: "2026", image: "images/logo-10.jpg" },
+          { title: "偏心率銀飾", year: "2026", image: "images/logo-11.jpg" },
+          { title: "本莚無菜單料理", year: "2026", image: "images/logo-12.jpg" },
+          { title: "AELUN烘焙", year: "2026", image: "images/logo-13.jpg" },
+          { title: "凝石閣-石板建材", year: "2026", image: "images/logo-14.jpg" },
+          { title: "丼魂 日式丼飯", year: "2026", image: "images/logo-15.jpg" }
+        ]
+      },
+      {
+        index: "◆",
+        title: "名片設計",
+        en: "Business Card",
+        ratioClass: "ratio-square",
+        works: [
+          { title: "隱質空間-名片設計", year: "2026", image: "images/card-01.jpg" },
+          { title: "奧緹美學-名片設計", year: "2026", image: "images/card-02.jpg" },
+          { title: "廓墨建築設計事務所-名片設計", year: "2026", image: "images/card-03.jpg" },
+          { title: "嚷嚷頭療-名片設計", year: "2026", image: "images/card-04.jpg" },
+          { title: "暮光浮島咖啡-名片設計", year: "2026", image: "images/card-05.jpg" },
+          { title: "鎧研材料-名片設計", year: "2026", image: "images/card-06.jpg" },
+          { title: "丼魂日式丼飯-名片設計", year: "2026", image: "images/card-07.jpg" },
+          { title: "本莚無菜單料理-名片設計", year: "2026", image: "images/card-08.jpg" },
+          { title: "鑫澤收購店-名片設計", year: "2026", image: "images/card-09.jpg" }
+        ]
+      },
+      {
+        index: "◆",
+        title: "菜單 / 價目表設計",
+        en: "Menu & Price List",
+        ratioClass: "ratio-square",
+        works: [
+          { title: "暮光浮島咖啡-菜單設計", year: "2026", image: "images/menu-01.jpg" },
+          { title: "AELUN烘焙-菜單設計", year: "2026", image: "images/menu-02.jpg" },
+          { title: "丼魂日式丼飯-菜單設計", year: "2026", image: "images/menu-03.jpg" },
+          { title: "冽萃茶飲-橫式菜單設計", year: "2026", image: "images/menu-04.jpg" },
+          { title: "冽萃茶飲-直式菜單設計", year: "2026", image: "images/menu-05.jpg" },
+          { title: "嚷嚷頭療-資料表設計", year: "2026", image: "images/menu-06.jpg" },
+          { title: "嚷嚷頭療-價目表設計", year: "2026", image: "images/menu-07.jpg" },
+          { title: "源白和菓-菜單設計", year: "2026", image: "images/menu-08.jpg" },
+          { title: "奧緹美學-價目表設計", year: "2026", image: "images/menu-09.jpg" }
+        ]
+      },
+      {
+        index: "◆",
+        title: "VIS 視覺識別設計",
+        en: "Visual Identity System",
+        ratioClass: "ratio-portrait",
+        works: [
+          { title: "廓墨建築設計事務所-視覺識別設計", year: "2026", image: "images/vis-01.jpg" },
+          { title: "嚷嚷頭療-視覺識別設計", year: "2026", image: "images/vis-02.jpg" },
+          { title: "鎧研材料-視覺識別設計", year: "2026", image: "images/vis-03.jpg" },
+          { title: "源白和菓-視覺識別設計", year: "2026", image: "images/vis-04.jpg" },
+          { title: "暮光浮島-視覺識別設計", year: "2026", image: "images/vis-05.jpg" },
+          { title: "隱質空間-視覺識別設計", year: "2026", image: "images/vis-06.jpg" },
+        ]
+      },
+      {
+        index: "◆",
+        title: "其他平面設計",
+        en: "Graphic Design",
+        ratioClass: "ratio-auto",
+        works: [
+          { title: " 官方LINE按鈕設計 ", year: "2026", image: "images/graphic-01.jpg" },
+          { title: " 社群圖文設計 ", year: "2026", image: "images/graphic-02.jpg" },
+          { title: " 官方LINE按鈕設計 ", year: "2026", image: "images/graphic-03.jpg" },
+          { title: " 官方LINE按鈕設計 ", year: "2026", image: "images/graphic-04.jpg" },
+          { title: " 制服/團體服設計 ", year: "2026", image: "images/graphic-05.jpg" },
+          { title: " 制服/團體服設計 ", year: "2026", image: "images/graphic-06.jpg" },
+          { title: " 書籍圖文排版設計 ", year: "2026", image: "images/graphic-07.jpg" },
+          { title: " 品牌小卡設計 ", year: "2026", image: "images/graphic-08.jpg" },
+          { title: " 包裝貼紙設計 ", year: "2026", image: "images/graphic-09.jpg" },
+          { title: " 招牌燈箱設計 ", year: "2026", image: "images/graphic-10.jpg" },
+          { title: " 招牌燈箱設計 ", year: "2026", image: "images/graphic-11.jpg" },
+          { title: " 招牌燈箱設計 ", year: "2026", image: "images/graphic-12.jpg" },
+        ]
+      }
+    ];
+
+    const container = document.getElementById("portfolioContainer");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxTitle = document.getElementById("lightboxTitle");
+    const lightboxMeta = document.getElementById("lightboxMeta");
+    const lightboxClose = document.getElementById("lightboxClose");
+
+    PORTFOLIO_CATEGORIES.forEach((category, idx) => {
+  const anchorId = `cat-${String(idx + 1).padStart(2, "0")}`;
+  const section = document.createElement("section");
+  section.id = anchorId;
+  section.className = `section-category ${category.ratioClass}`;
+      section.innerHTML = `
+        <div class="category-header">
+          <div class="category-title-group">
+            <span class="category-index">${category.index}</span>
+            <h2 class="category-title">${category.title}</h2>
+          </div>
+          <span class="category-en">${category.en}</span>
+        </div>
+        <div class="work-grid"></div>
+      `;
+
+      const grid = section.querySelector(".work-grid");
+      category.works.forEach(work => {
+        const card = document.createElement("article");
+        card.className = "work-card";
+        card.innerHTML = `
+          <div class="work-thumb">
+            <img src="${work.image}" alt="${work.title}" loading="lazy" />
+          </div>
+          <div class="work-caption">
+            <h3 class="work-title">${work.title}</h3>
+            <span class="work-year">${work.year}</span>
+          </div>
+        `;
+        card.addEventListener("click", () => {
+          lightboxImg.src = work.image;
+          lightboxImg.alt = work.title;
+          lightboxTitle.textContent = work.title;
+          lightboxMeta.textContent = `${category.title} · ${work.year}`;
+          lightbox.classList.add("open");
+          lightbox.setAttribute("aria-hidden", "false");
+        });
+        grid.appendChild(card);
+      });
+
+      container.appendChild(section);
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+      lightboxImg.src = "";
+    }
+
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", e => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeLightbox();
+    });
+  </script>
+</body>
+</html>
